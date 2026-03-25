@@ -83,7 +83,7 @@ export const ProductSubmitForm = ({ form, button, onSubmit }: ProductSubmitFormP
       component="form"
       onSubmit={handleSubmit(onValid, onInvalid)}
       noValidate
-      sx={{ display: "flex", flexDirection: "column", gap: 2.5 }}
+      sx={{ display: "flex", flexDirection: "column", gap: 2.5, p: 2 }}
     >
       {form.map((cfg) => (
         <Controller

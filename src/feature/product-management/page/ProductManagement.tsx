@@ -40,6 +40,7 @@ export const ProductManagement = () => {
     <Box
       sx={{
         minHeight: "100vh",
+        width: "700px",
         pt: 2
       }}
     >
@@ -55,12 +56,10 @@ export const ProductManagement = () => {
               overflow: "hidden",
             }}
           >
-            <Box sx={{ px: 3, py: 3 }}>
               <ProductSubmitForm
                 form={formAttrs.form}
                 button={{ text: buttonAttrs?.button?.text }}
               />
-            </Box>
           </Box>
         )}
 
