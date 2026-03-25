@@ -51,8 +51,8 @@
 }
 
 #root {
-  min-width: 850px;
-  max-width: 100%;
+  min-width: 500px;
+  max-width: 850px;
   margin: 0 auto;
   text-align: center;
   border-inline: 1px solid var(--border);

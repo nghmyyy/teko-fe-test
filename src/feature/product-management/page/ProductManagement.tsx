@@ -40,7 +40,7 @@ export const ProductManagement = () => {
     <Box
       sx={{
         minHeight: "100vh",
-        width: "700px",
+        width: "100%",
         pt: 2
       }}
     >
