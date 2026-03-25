@@ -26,7 +26,7 @@ export type ProductFormData = {
 type ProductSubmitFormProps = {
   form: FormFieldConfig[];
   button: { text?: string };
-  onSubmit?: (data: ProductFormData) => void;
+  onSubmit?: (data: ProductFormData) => void | Promise<void>;
 };
 
 // ─── Validate rules ──────────────────────────────────────────────────────────
@@ -35,6 +35,12 @@ function buildRules(cfg: FormFieldConfig) {
   return {
     required: cfg.required ? `${cfg.label} là bắt buộc` : false,
     validate: (value: unknown) => {
+      // Validate file_upload required (value là null khi chưa chọn)
+      if (cfg.type === "file_upload") {
+        if (cfg.required && !value) return `${cfg.label} là bắt buộc`;
+        return true;
+      }
+
       if (cfg.type === "text" && typeof value === "string") {
         if (cfg.maxLength && value.length > cfg.maxLength)
           return `Tối đa ${cfg.maxLength} ký tự`;
@@ -68,8 +74,8 @@ export const ProductSubmitForm = ({ form, button, onSubmit }: ProductSubmitFormP
     }, {}),
   });
 
-  const onValid = (data: FieldValues) => {
-    onSubmit?.(data as ProductFormData);
+  const onValid = async (data: FieldValues) => {
+    await onSubmit?.(data as ProductFormData);
     reset();
     toast.success("Thêm sản phẩm thành công!");
   };
@@ -108,32 +114,29 @@ export const ProductSubmitForm = ({ form, button, onSubmit }: ProductSubmitFormP
             }
 
             return (
-              <Box >
+              <Box>
                 {/* Floating label above */}
-                <Box sx={{
-                  display: "flex", justifyContent: "flex-start"
-                }}>
+                <Box sx={{ display: "flex", justifyContent: "flex-start" }}>
                   {cfg.required && (
                     <Typography component="span" sx={{ color: "#e53935", ml: 0.3 }}>
                       *
                     </Typography>
                   )}
-                <Typography
-                  component="label"
-                  htmlFor={cfg.name}
-                  sx={{
-                    display: "block",
-                    fontSize: "1rem",
-                    fontWeight: 500,
-                    color: errorMsg ? "#d32f2f" : "#000",
-                    mb: 0.75,
-                    ml: 0.25,
-                    letterSpacing: "0.02em",
-                  }}
-                >
-                  {cfg.label}
-                  
-                </Typography>
+                  <Typography
+                    component="label"
+                    htmlFor={cfg.name}
+                    sx={{
+                      display: "block",
+                      fontSize: "1rem",
+                      fontWeight: 500,
+                      color: errorMsg ? "#d32f2f" : "#000",
+                      mb: 0.75,
+                      ml: 0.25,
+                      letterSpacing: "0.02em",
+                    }}
+                  >
+                    {cfg.label}
+                  </Typography>
                 </Box>
 
                 <TextField

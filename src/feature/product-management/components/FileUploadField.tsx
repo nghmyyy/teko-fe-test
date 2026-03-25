@@ -2,6 +2,7 @@ import type { FormFieldConfig } from "./ProductSubmitForm";
 import { FormControl, FormHelperText, Typography, Box } from "@mui/material";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import CloseIcon from "@mui/icons-material/Close";
+import { useMemo } from "react";
 
 type FileUploadFieldProps = {
   cfg: FormFieldConfig;
@@ -11,7 +12,12 @@ type FileUploadFieldProps = {
 };
 
 export const FileUploadField: React.FC<FileUploadFieldProps> = ({ cfg, value, onChange, error }) => {
-  const previewUrl = value ? URL.createObjectURL(value) : null;
+  const previewUrl = useMemo(() => {
+    if (!value) {
+      return null;
+    }
+    return URL.createObjectURL(value);
+  }, [value]);
 
   return (
     <FormControl error={!!error} fullWidth>

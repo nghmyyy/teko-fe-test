@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { getProducts } from "../service/ProductSevice";
 import { TitleComponent } from "../../../components/TitleComponent";
-import { ProductSubmitForm, type FormFieldConfig } from "../components/ProductSubmitForm";
-import { ProductList } from "../components/ProductList";
+import { type FormFieldConfig } from "../components/ProductSubmitForm";
 import { Box } from "@mui/material";
+import { ProductManager } from "../components/ProductManager";
 
 interface Product {
   type: string;
@@ -37,38 +37,16 @@ export const ProductManagement = () => {
   const listAttrs = dataMap["ProductList"] as ListAttributes | undefined;
 
   return (
-    <Box
-      sx={{
-        minHeight: "100vh",
-        width: "100%",
-        pt: 2
-      }}
-    >
-        <TitleComponent customAttributes={labelAttrs} />
-    
-        {/* Form section */}
-        {formAttrs && (
-          <Box
-            sx={{
-              bgcolor: "#fff",
-              borderRadius: "16px",
-              border: "1px solid #ebebeb",
-              overflow: "hidden",
-            }}
-          >
-              <ProductSubmitForm
-                form={formAttrs.form}
-                button={{ text: buttonAttrs?.button?.text }}
-              />
-          </Box>
-        )}
+    <Box sx={{ minHeight: "100vh", width: "100%", pt: 2 }}>
+      <TitleComponent customAttributes={labelAttrs} />
 
-        {/* List section */}
-        {listAttrs && (
-          <Box>
-            <ProductList customAttributes={listAttrs} />
-          </Box>
-        )}
-      </Box>
+      {formAttrs && (
+        <ProductManager
+          formFields={formAttrs.form}
+          buttonText={buttonAttrs?.button?.text}
+          initialItems={listAttrs?.productlist?.items}
+        />
+      )}
+    </Box>
   );
 };

@@ -22,9 +22,10 @@ type ProductListProps = {
   customAttributes?: CustomAttributes;
 };
 
-type SortOption = "name_asc" | "name_desc" | "price_asc" | "price_desc";
+type SortOption = "newest" | "name_asc" | "name_desc" | "price_asc" | "price_desc";
 
 const SORT_OPTIONS: { value: SortOption; label: string }[] = [
+  { value: "newest", label: "Mới nhất" },
   { value: "name_asc", label: "Tên: A → Z" },
   { value: "name_desc", label: "Tên: Z → A" },
   { value: "price_asc", label: "Giá: Thấp → Cao" },
@@ -36,7 +37,7 @@ export const ProductList = ({ customAttributes }: ProductListProps) => {
 
   const [inputValue, setInputValue] = useState("");
   const [search, setSearch] = useState("");
-  const [sort, setSort] = useState<SortOption>("name_asc");
+  const [sort, setSort] = useState<SortOption>("newest");
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
@@ -45,7 +46,10 @@ export const ProductList = ({ customAttributes }: ProductListProps) => {
   };
 
   const filteredItems = useMemo(() => {
-    let result = [...(items ?? [])];
+    // Filter out các item undefined hoặc thiếu name/price hợp lệ
+    let result = (items ?? []).filter(
+      (i) => i != null && typeof i.name === "string" && typeof i.price === "number"
+    );
 
     if (search) {
       result = result.filter((i) =>
@@ -55,6 +59,7 @@ export const ProductList = ({ customAttributes }: ProductListProps) => {
 
     result.sort((a, b) => {
       switch (sort) {
+        case "newest": return 0; // giữ nguyên thứ tự từ mergedItems (localItems trước)
         case "name_asc": return a.name.localeCompare(b.name);
         case "name_desc": return b.name.localeCompare(a.name);
         case "price_asc": return a.price - b.price;
