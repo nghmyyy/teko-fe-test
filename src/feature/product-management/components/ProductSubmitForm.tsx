@@ -1,7 +1,6 @@
 import { useForm, Controller, type FieldValues } from "react-hook-form";
 import { Box, TextField, Typography, InputAdornment } from "@mui/material";
 import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import { ButtonComponent } from "../../../components/ButtonComponent";
 import { FileUploadField } from "./FileUploadField";
 
